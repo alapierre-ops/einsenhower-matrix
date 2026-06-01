@@ -1,0 +1,48 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# --- Données perso / liste de tâches (outil de travail) ---
+
+# Liste de seed réelle (copier depuis seedTasks.example.ts si besoin)
+src/data/seedTasks.local.ts
+
+# Exports, sauvegardes, dumps localStorage (dossier vide versionné via .gitkeep)
+data/*
+!data/.gitkeep
+
+# Fichiers JSON de tâches
+*.tasks.json
+tasks.json
+tasks.export.json
+localStorage-export/
+
+# Placeholders locaux
+*.placeholder
+placeholder/
