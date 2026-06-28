@@ -664,6 +664,12 @@ input[type='text']:focus {
   justify-content: center;
   padding: 1rem;
   z-index: 100;
+  /* Évite de fermer la modale en relâchant un drag (slider, sélection) hors du panneau */
+  user-select: none;
+}
+
+.modal-overlay .modal {
+  user-select: text;
 }
 
 .modal {
@@ -708,6 +714,28 @@ input[type='text']:focus {
   padding: 0 1.25rem;
   font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+.modal__presets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.modal__presets-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.modal__presets-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.btn--preset-active {
+  border-color: var(--accent);
+  background: #1e2840;
 }
 
 .modal__field-row {

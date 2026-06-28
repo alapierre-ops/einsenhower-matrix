@@ -36,23 +36,38 @@ export function useTasks() {
     [data.tasks],
   );
 
+  const nextTaskNumber = useMemo(() => {
+    if (data.tasks.length === 0) return 1;
+    return Math.max(...data.tasks.map((t) => t.number)) + 1;
+  }, [data.tasks]);
+
   const addTask = useCallback((input: TaskInput) => {
     const title = stripTitleNumber(input.title.trim());
     if (!title) return;
 
-    const task: Task = {
-      id: crypto.randomUUID(),
-      number: input.number,
-      sortOrder: input.sortOrder ?? input.number,
+    setData((prev) => {
+      const cell = getMatrixCell(input.impact, input.effort);
+      const maxOrderInCell = prev.tasks
+        .filter(
+          (t) =>
+            t.status === 'active' && getMatrixCell(t.impact, t.effort) === cell,
+        )
+        .reduce((max, t) => Math.max(max, t.sortOrder), 0);
+
+      const task: Task = {
+        id: crypto.randomUUID(),
+        number: input.number,
+        sortOrder: input.sortOrder ?? maxOrderInCell + 1,
       title,
       ...(input.description?.trim() ? { description: input.description.trim() } : {}),
       ...(input.duration?.trim() ? { duration: input.duration.trim() } : {}),
       impact: input.impact,
       effort: input.effort,
-      createdAt: Date.now(),
-      status: 'active',
-    };
-    setData((prev) => ({ ...prev, tasks: [...prev.tasks, task] }));
+        createdAt: Date.now(),
+        status: 'active',
+      };
+      return { ...prev, tasks: [...prev.tasks, task] };
+    });
   }, []);
 
   const updateTask = useCallback((id: string, input: Partial<TaskInput>) => {
@@ -152,6 +167,7 @@ export function useTasks() {
   return {
     activeTasks,
     backlogTasks,
+    nextTaskNumber,
     addTask,
     updateTask,
     moveTask,

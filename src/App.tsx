@@ -10,23 +10,34 @@ function App() {
   const {
     activeTasks,
     backlogTasks,
+    nextTaskNumber,
+    addTask,
     updateTask,
     moveTask,
     removeTask,
     moveToBacklog,
     restoreFromBacklog,
-    resetToSeed,
   } = useTasks();
 
   const [editingTask, setEditingTask] = useState<Task | undefined>();
+  const [isCreating, setIsCreating] = useState(false);
 
   const openTask = useCallback((task: Task) => {
+    setIsCreating(false);
     setEditingTask(task);
+  }, []);
+
+  const openCreate = useCallback(() => {
+    setEditingTask(undefined);
+    setIsCreating(true);
   }, []);
 
   const closeModal = useCallback(() => {
     setEditingTask(undefined);
+    setIsCreating(false);
   }, []);
+
+  const modalOpen = isCreating || !!editingTask;
 
   return (
     <div className="app">
@@ -35,16 +46,8 @@ function App() {
         <p className="app__subtitle">
           Glissez-déposez dans le tableau · liste priorisée en dessous
         </p>
-        <button
-          type="button"
-          className="btn btn--ghost btn--sm"
-          onClick={() => {
-            if (window.confirm('Réinitialiser la liste Majoli ?')) {
-              resetToSeed();
-            }
-          }}
-        >
-          Réinitialiser la liste
+        <button type="button" className="btn btn--primary btn--sm" onClick={openCreate}>
+          + Ajouter une tâche
         </button>
       </header>
 
@@ -63,10 +66,12 @@ function App() {
         />
       </div>
 
-      {editingTask && (
+      {modalOpen && (
         <TaskEditModal
           task={editingTask}
+          defaultNumber={nextTaskNumber}
           onClose={closeModal}
+          onAdd={addTask}
           onSave={updateTask}
           onDelete={removeTask}
           onMoveToBacklog={moveToBacklog}

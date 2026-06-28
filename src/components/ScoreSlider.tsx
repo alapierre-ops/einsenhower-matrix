@@ -19,6 +19,7 @@ export function ScoreSlider({ label, value, onChange, hint }: ScoreSliderProps) 
         step={1}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
+        onPointerDown={(e) => e.stopPropagation()}
       />
     </label>
   );
