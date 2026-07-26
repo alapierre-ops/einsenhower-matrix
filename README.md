@@ -4,6 +4,8 @@ Application web **personnelle** pour organiser mon travail (prospection, campagn
 
 Tout tourne **en local** dans le navigateur (pas de backend, pas de compte). Les données vivent dans le `localStorage` de la machine utilisée.
 
+**Live :** https://matrix.axel-lapierre.dev
+
 ---
 
 ## Ce que fait l’app
